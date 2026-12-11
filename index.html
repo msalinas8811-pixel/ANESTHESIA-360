@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ANESTHESIA 360</title>
+<meta name="claude:search" content="A mobile app for anesthesia providers with a daily case schedule, a pre-anesthesia patient record with automatic alerts, pediatric and adult calculators, and an anesthesia timer that computes billing units. Clean clinical look in navy and teal with a bottom tab bar. English and Spanish interface.">
+<meta name="theme-color" content="#0F1B2D">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Anesthesia 360">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F4F6F9,#0B1320);--card:light-dark(#FFFFFF,#152033);--ink:light-dark(#0F1B2D,#E8EDF4);--mut:light-dark(#4A5668,#A9B4C4);--line:light-dark(#E1E6ED,#26344A);--acc:light-dark(#0E7C7B,#3FB8B5);--accInk:light-dark(#0E6B6A,#7DD6D3);--navy:#0F1B2D;--warnBg:light-dark(#FFF4E8,#3A2510);--warn:light-dark(#8A3B06,#F5B57A);--badBg:light-dark(#FDE2E2,#3B1717);--bad:light-dark(#8F1D1D,#F3A3A3);--infoBg:light-dark(#E3F1FB,#14304A);--info:light-dark(#0B4F7C,#9CCBF0);--chip:light-dark(#EEF0F3,#223047)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{font-size:16px;width:100%;height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+textarea{height:70px;padding:10px 12px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px 110px}
+.card{background:var(--card);border-radius:16px;padding:14px 16px;margin-bottom:10px}
+.lbl{font-size:12px;font-weight:700;color:var(--mut);letter-spacing:.03em;margin:0 0 8px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.btn{height:46px;border-radius:12px;border:0;background:var(--acc);color:#fff;font-weight:600;padding:0 16px;cursor:pointer}
+.btn.ghost{background:transparent;border:1px solid var(--acc);color:var(--accInk)}
+.btn.sm{height:36px;font-size:14px;padding:0 12px}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:4px 8px;border-radius:6px;background:var(--chip);margin:2px 4px 2px 0}
+.tag.w{background:var(--warnBg);color:var(--warn)}.tag.b{background:var(--badBg);color:var(--bad)}.tag.i{background:var(--infoBg);color:var(--info)}
+.big{font-size:26px;font-weight:700}.unit{font-size:13px;font-weight:500;color:var(--mut)}.src{font-size:12px;color:var(--mut)}
+label.f{display:block;font-size:13px;font-weight:600;color:var(--mut);margin-bottom:10px}label.f input,label.f select,label.f textarea{margin-top:4px}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px}.chk input{width:22px;height:22px}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:var(--chip);border-radius:12px;padding:4px}
+.seg button{height:38px;border:0;border-radius:9px;background:transparent;font-weight:500;color:var(--mut)}.seg button.on{background:var(--card);color:var(--ink);font-weight:600}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header.top{max-width:560px;margin:0 auto;padding:22px 16px 10px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.brand{font-weight:700;font-size:15px;letter-spacing:.02em}.brand b{color:var(--accInk)}
+.topb{display:flex;gap:8px}
+.ib{height:36px;min-width:44px;padding:0 10px;border-radius:18px;border:1px solid var(--line);background:var(--card);font-size:13px;font-weight:700;cursor:pointer}
+</style>
+<header class="top">
+  <div class="brand">ANESTHESIA <b>360</b></div>
+  <div class="topb">
+    <button class="ib" id="langBtn" aria-label="Language">ES</button>
+    <button class="ib" id="setBtn" aria-label="Settings"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg></button>
+  </div>
+</header>
+
+<main class="wrap" id="view"><p>Loading…</p></main>
+
+<style>
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-bottom:max(8px,env(safe-area-inset-bottom))}
+nav.tabs a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 0 4px;text-decoration:none;color:var(--mut);font-size:11px;font-weight:500}
+nav.tabs a.on{color:var(--accInk);font-weight:700}
+</style>
+<nav class="tabs" id="tabs">
+  <a href="#today" data-t="today"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg><span>Today</span></a>
+  <a href="#patient" data-t="patient"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1-4 4-6 8-6s7 2 8 6"></path></svg><span>Patient</span></a>
+  <a href="#calc" data-t="calc"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"></path></svg><span>Calc</span></a>
+  <a href="#time" data-t="time"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l3 2M9 2h6"></path></svg><span>Time</span></a>
+</nav>
+
+<script>
+{
+const T={
+en:{today:'Today',patient:'Patient',calc:'Calc',time:'Time',cases:'Cases',todayCases:"Today's cases",nCases:'{n} cases · {f} facilities',all:'All',newCase:'+ New case',sample:'Sample data — replace with your own cases.',noCase:'Select a case in Today first.',save:'Save',cancel:'Cancel',del:'Delete case',time_:'Time',facility:'Facility',room:'Room',proc:'Procedure',surgeon:'Surgeon',initials:'Patient initials',age:'Age (years)',weight:'Weight (kg)',height:'Height (cm)',sex:'Sex',male:'Male',female:'Female',asa:'ASA class',emerg:'Emergency (E)',mall:'Mallampati',allergies:'Allergies',meds:'Home meds',conds:'Conditions',osa:'Sleep apnea (OSA)',dm:'Diabetes',asthma:'Asthma / COPD',cardiac:'Heart disease',anticoag:'Anticoagulant',glp1:'GLP-1 (Ozempic etc.)',npo:'NPO',solids:'Last solids',clears:'Last clear liquid',consent:'Consent signed',alerts:'Auto alerts',none:'No alerts',peds:'Pediatric',adult:'Adult',bmi:'BMI',ibw:'Ideal body weight',abw:'Adjusted body weight',fluids:'Maintenance fluids',ett:'ETT size',cuffed:'cuffed',uncuffed:'uncuffed',depth:'ETT depth (oral)',ebv:'Est. blood volume',mabl:'Max allowable blood loss',hcti:'Starting Hct %',hctf:'Lowest acceptable Hct %',la:'Local anesthetic max dose',verify:'Values come from your settings. Always verify against your protocol before use.',stopbang:'STOP-BANG',sb:['Snoring','Tired / sleepy','Observed apnea','High blood pressure','BMI > 35','Age > 50','Neck > 40 cm','Male'],sbRisk:['Low risk','Intermediate risk','High risk'],only212:'formula for ages 2–12',ageW:'age',start:'Anesthesia start',ind:'Induction',inc:'Incision',emer:'Emergence',end:'Anesthesia end',mark:'Mark now',clear:'Clear',running:'RUNNING',stopped:'STOPPED',notStarted:'NOT STARTED',startBtn:'Start anesthesia',endBtn:'End anesthesia',units:'Billing units',base:'Base units',timeU:'Time units',ps:'Physical status',qc:'Emergency',total:'Total units',charge:'Est. charge',cf:'Conversion factor ($/unit)',setCf:'set in Settings',copyCsv:'Copy day as CSV',copied:'Copied ✓',copyFail:'Copy blocked — select the text below.',settings:'Settings',ebvF:'Blood volume factors (mL/kg)',neo:'Neonate',inf:'Infant',child:'Child',man:'Adult male',woman:'Adult female',laT:'Local anesthetic max (mg/kg)',npoT:'NPO alert thresholds (hours)',close:'Close',reset:'Reset sample data',ageY:'y',min:'min',confirmDel:'Tap again to delete',flagNpoS:'Solids < {h} h before case',flagNpoC:'Clear liquid < {h} h before case',flagBmi:'BMI ≥ 40',flagAll:'Allergy: {a}',flagPeds:'Pediatric patient',flagE:'Emergency case',open:'Open calculators',goTime:'Open timer'},
+es:{today:'Hoy',patient:'Paciente',calc:'Cálculos',time:'Tiempo',cases:'Casos',todayCases:'Casos de hoy',nCases:'{n} casos · {f} centros',all:'Todos',newCase:'+ Nuevo caso',sample:'Datos de ejemplo: reemplázalos con tus casos.',noCase:'Primero elige un caso en Hoy.',save:'Guardar',cancel:'Cancelar',del:'Eliminar caso',time_:'Hora',facility:'Centro',room:'Sala',proc:'Procedimiento',surgeon:'Cirujano',initials:'Iniciales del paciente',age:'Edad (años)',weight:'Peso (kg)',height:'Talla (cm)',sex:'Sexo',male:'Masculino',female:'Femenino',asa:'Clase ASA',emerg:'Emergencia (E)',mall:'Mallampati',allergies:'Alergias',meds:'Medicamentos',conds:'Enfermedades',osa:'Apnea del sueño (AOS)',dm:'Diabetes',asthma:'Asma / EPOC',cardiac:'Cardiopatía',anticoag:'Anticoagulante',glp1:'GLP-1 (Ozempic, etc.)',npo:'Ayuno',solids:'Últimos sólidos',clears:'Último líquido claro',consent:'Consentimiento firmado',alerts:'Alertas automáticas',none:'Sin alertas',peds:'Pediátrico',adult:'Adulto',bmi:'IMC',ibw:'Peso ideal',abw:'Peso ajustado',fluids:'Líquidos de mantenimiento',ett:'Tubo endotraqueal',cuffed:'con balón',uncuffed:'sin balón',depth:'Profundidad del tubo (oral)',ebv:'Volumen sanguíneo estimado',mabl:'Pérdida sanguínea permisible',hcti:'Hto inicial %',hctf:'Hto mínimo aceptable %',la:'Dosis máxima de anestésico local',verify:'Los valores salen de tu configuración. Verifícalos siempre con tu protocolo antes de usarlos.',stopbang:'STOP-BANG',sb:['Ronca','Cansancio / sueño','Apnea observada','Presión alta','IMC > 35','Edad > 50','Cuello > 40 cm','Hombre'],sbRisk:['Riesgo bajo','Riesgo intermedio','Riesgo alto'],only212:'fórmula para 2–12 años',ageW:'edad',start:'Inicio de anestesia',ind:'Inducción',inc:'Incisión',emer:'Emersión',end:'Fin de anestesia',mark:'Marcar',clear:'Borrar',running:'EN CURSO',stopped:'DETENIDO',notStarted:'SIN INICIAR',startBtn:'Iniciar anestesia',endBtn:'Terminar anestesia',units:'Unidades de facturación',base:'Unidades base',timeU:'Unidades de tiempo',ps:'Estado físico',qc:'Emergencia',total:'Total de unidades',charge:'Cobro estimado',cf:'Factor de conversión ($/unidad)',setCf:'configúralo en Ajustes',copyCsv:'Copiar el día como CSV',copied:'Copiado ✓',copyFail:'Copia bloqueada: selecciona el texto de abajo.',settings:'Ajustes',ebvF:'Factores de volumen sanguíneo (mL/kg)',neo:'Neonato',inf:'Lactante',child:'Niño',man:'Hombre adulto',woman:'Mujer adulta',laT:'Máximo de anestésico local (mg/kg)',npoT:'Umbrales de alerta de ayuno (horas)',close:'Cerrar',reset:'Restaurar datos de ejemplo',ageY:'a',min:'min',confirmDel:'Toca otra vez para eliminar',flagNpoS:'Sólidos < {h} h antes del caso',flagNpoC:'Líquido claro < {h} h antes del caso',flagBmi:'IMC ≥ 40',flagAll:'Alergia: {a}',flagPeds:'Paciente pediátrico',flagE:'Caso de emergencia',open:'Abrir cálculos',goTime:'Abrir cronómetro'}
+};
+const KEY='a360.v1';
+const sample=()=>({lang:'en',sel:'c1',filter:'',cases:[
+ {id:'c1',time:'07:00',fac:"St. Mary's",room:'OR 3',proc:'Tonsillectomy & adenoidectomy',surgeon:'Dr. Patel',init:'J.M.',age:6,wt:20,ht:116,sex:'m',asa:2,e:false,mall:'II',allergies:'Amoxicillin (rash)',meds:'Albuterol PRN',conds:{osa:true,asthma:true},solids:'19:30',clears:'05:00',consent:true,hcti:36,hctf:25,base:'',ev:{},sb:{}},
+ {id:'c2',time:'08:45',fac:"St. Mary's",room:'OR 3',proc:'Lap cholecystectomy',surgeon:'Dr. Nguyen',init:'R.T.',age:54,wt:118,ht:168,sex:'f',asa:3,e:false,mall:'III',allergies:'',meds:'Semaglutide weekly',conds:{glp1:true,dm:true},solids:'22:00',clears:'06:30',consent:true,hcti:40,hctf:27,base:'',ev:{},sb:{t:true,p:true,b:true,a:true}},
+ {id:'c3',time:'11:30',fac:'Lakeside ASC',room:'Room 2',proc:'Knee arthroscopy',surgeon:'Dr. Brooks',init:'A.L.',age:71,wt:82,ht:175,sex:'m',asa:3,e:false,mall:'II',allergies:'',meds:'Apixaban',conds:{anticoag:true,cardiac:true},solids:'20:00',clears:'08:00',consent:false,hcti:42,hctf:28,base:'',ev:{},sb:{}}
+],set:{cf:'',ebv:{neo:85,inf:80,child:70,m:75,f:65},la:[{n:'Lidocaine',v:4.5},{n:'Lidocaine + epi',v:7},{n:'Bupivacaine',v:2.5},{n:'Ropivacaine',v:3}],npoS:8,npoC:2},isSample:true});
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.cases)S=sample();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const t=(k,v)=>{let s=(T[S.lang]||T.en)[k];if(s===undefined)s=T.en[k]??k;if(v)for(const x in v)s=s.replace('{'+x+'}',v[x]);return s};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>{const n=parseFloat(v);return isFinite(n)?n:null};
+const r1=n=>Math.round(n*10)/10;
+const fmt=n=>n==null?'—':(Math.round(n*10)/10).toLocaleString(S.lang==='es'?'es':'en-US');
+const cur=()=>S.cases.find(c=>c.id===S.sel);
+const mins=s=>{if(!s)return null;const[a,b]=s.split(':').map(Number);return a*60+b};
+const hrsBefore=(x,caseT)=>{const a=mins(x),b=mins(caseT);if(a==null||b==null)return null;return((b-a+1440)%1440)/60};
+const view=document.getElementById('view');
+let editing=null,delArm=false,tick=null;
+
+function calc(c){
+ const age=num(c.age),wt=num(c.wt),ht=num(c.ht),o={};
+ o.peds=age!=null&&age<18;
+ o.bmi=wt&&ht?wt/((ht/100)**2):null;
+ if(!o.peds&&ht){const inch=ht/2.54;o.ibw=Math.max(0,(c.sex==='f'?45.5:50)+2.3*(inch-60));if(wt)o.abw=o.ibw+0.4*(wt-o.ibw)}
+ if(wt)o.fluids=wt<=10?4*wt:wt<=20?40+2*(wt-10):60+(wt-20);
+ if(age!=null&&age>=2&&age<=12){o.ettC=Math.floor((age/4+3.5)*2)/2;o.ettU=Math.floor((age/4+4)*2)/2;o.depth=age/2+12}
+ const e=S.set.ebv;o.ebvF=age==null?null:age<1/12?e.neo:age<1?e.inf:age<18?e.child:(c.sex==='f'?e.f:e.m);
+ if(wt&&o.ebvF)o.ebv=wt*o.ebvF;
+ const hi=num(c.hcti),hf=num(c.hctf);if(o.ebv&&hi&&hf!=null&&hi>hf)o.mabl=o.ebv*(hi-hf)/hi;
+ return o}
+function alerts(c){
+ const o=calc(c),a=[];
+ if(o.peds)a.push(['i',t('flagPeds')]);
+ if(c.e)a.push(['b',t('flagE')]);
+ if(c.allergies)a.push(['b',t('flagAll',{a:esc(c.allergies)})]);
+ for(const k of['osa','dm','asthma','cardiac','glp1','anticoag'])if(c.conds&&c.conds[k])a.push([k==='anticoag'||k==='glp1'?'b':'w',t(k)]);
+ if(!o.peds&&o.bmi>=40)a.push(['w',t('flagBmi')]);
+ const hs=hrsBefore(c.solids,c.time),hc=hrsBefore(c.clears,c.time);
+ if(hs!=null&&hs<S.set.npoS)a.push(['b',t('flagNpoS',{h:S.set.npoS})]);
+ if(hc!=null&&hc<S.set.npoC)a.push(['b',t('flagNpoC',{h:S.set.npoC})]);
+ return a}
+function units(c){
+ const ev=c.ev||{},st=ev.start,en=ev.end||(st?Date.now():null);
+ const m=st?Math.max(0,(en-st)/60000):0;
+ const tu=r1(m/15),ps={1:0,2:0,3:1,4:2,5:3,6:0}[c.asa]||0,qc=c.e?2:0,b=num(c.base)||0;
+ return{m,tu,ps,qc,b,tot:r1(b+tu+ps+qc)}}
+const tag=([k,s])=>`<span class="tag ${k}">${s}</span>`;
+const hm=ms=>{const s=Math.floor(ms/1000);return`${Math.floor(s/3600)}:${String(Math.floor(s%3600/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`};
+const clock=ts=>ts?new Date(ts).toLocaleTimeString(S.lang==='es'?'es':'en-US',{hour:'numeric',minute:'2-digit'}):'—';
+
+function vToday(){
+ const facs=[...new Set(S.cases.map(c=>c.fac).filter(Boolean))];
+ const list=S.cases.filter(c=>!S.filter||c.fac===S.filter).sort((a,b)=>(a.time||'').localeCompare(b.time||''));
+ const d=new Date().toLocaleDateString(S.lang==='es'?'es':'en-US',{weekday:'long',month:'short',day:'numeric'});
+ return`<p class="src" style="margin:0;text-transform:capitalize">${esc(d)}</p>
+ <h1 style="margin:2px 0 4px;font-size:30px;line-height:1.1">${t('todayCases')}</h1>
+ <p class="src" style="margin:0 0 12px">${t('nCases',{n:S.cases.length,f:facs.length})}</p>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">${['',...facs].map(f=>`<button class="btn sm ${S.filter===f?'':'ghost'}" data-f="${esc(f)}">${f?esc(f):t('all')}</button>`).join('')}</div>
+ ${list.map(c=>{const a=alerts(c),u=c.ev&&c.ev.start&&!c.ev.end;return`<button class="card" data-open="${c.id}" style="display:block;width:100%;text-align:left;border:2px solid ${c.id===S.sel?'var(--acc)':'transparent'};cursor:pointer">
+  <div style="display:flex;justify-content:space-between;gap:8px"><span class="lbl" style="margin:0">${esc(c.time)} · ${esc(c.room)}${u?' · <span style="color:var(--accInk)">● '+t('running')+'</span>':''}</span><span class="src">${esc(c.fac)}</span></div>
+  <div style="font-size:17px;font-weight:600;margin:4px 0 2px">${esc(c.proc)}</div>
+  <div class="src" style="margin-bottom:6px">${esc(c.init)} · ${esc(c.age)} ${t('ageY')} · ${esc(c.wt)} kg · ${esc(c.surgeon)}</div>
+  <div>${tag(['',`ASA ${esc(c.asa)}${c.e?'E':''}`])}${a.slice(0,4).map(tag).join('')}${a.length>4?tag(['','+'+(a.length-4)]):''}</div></button>`}).join('')}
+ <button class="btn" id="add" style="width:100%">${t('newCase')}</button>
+ ${S.isSample?`<p class="src" style="text-align:center">${t('sample')}</p>`:''}`}
+
+function field(k,label,type='text',extra=''){const c=editing;return`<label class="f">${label}<input id="f_${k}" type="${type}" value="${esc(c[k])}" ${extra}></label>`}
+function vEdit(){
+ const c=editing;
+ return`<h1 style="font-size:24px;margin:4px 0 12px">${c._new?t('newCase').replace('+ ',''):esc(c.init||'')}</h1>
+ <div class="card"><div class="grid2">${field('time',t('time_'),'time')}${field('room',t('room'))}</div>
+ ${field('fac',t('facility'))}${field('proc',t('proc'))}${field('surgeon',t('surgeon'))}</div>
+ <div class="card"><div class="grid2">${field('init',t('initials'))}${field('age',t('age'),'number','step="0.1" min="0" inputmode="decimal"')}
+ ${field('wt',t('weight'),'number','step="0.1" min="0" inputmode="decimal"')}${field('ht',t('height'),'number','step="0.5" min="0" inputmode="decimal"')}</div>
+ <div class="grid2"><label class="f">${t('sex')}<select id="f_sex"><option value="m" ${c.sex==='m'?'selected':''}>${t('male')}</option><option value="f" ${c.sex==='f'?'selected':''}>${t('female')}</option></select></label>
+ <label class="f">${t('asa')}<select id="f_asa">${[1,2,3,4,5,6].map(n=>`<option ${+c.asa===n?'selected':''}>${n}</option>`).join('')}</select></label></div>
+ <label class="chk"><input type="checkbox" id="f_e" ${c.e?'checked':''}>${t('emerg')}</label>
+ <label class="f">${t('mall')}<select id="f_mall">${['I','II','III','IV'].map(n=>`<option ${c.mall===n?'selected':''}>${n}</option>`).join('')}</select></label>
+ ${field('allergies',t('allergies'))}${field('meds',t('meds'))}</div>
+ <div class="card"><p class="lbl">${t('conds')}</p>${['osa','dm','asthma','cardiac','anticoag','glp1'].map(k=>`<label class="chk"><input type="checkbox" data-cond="${k}" ${c.conds&&c.conds[k]?'checked':''}>${t(k)}</label>`).join('')}</div>
+ <div class="card"><p class="lbl">${t('npo')}</p><div class="grid2">${field('solids',t('solids'),'time')}${field('clears',t('clears'),'time')}</div>
+ <label class="chk"><input type="checkbox" id="f_consent" ${c.consent?'checked':''}>${t('consent')}</label></div>
+ <div class="grid2"><button class="btn ghost" id="cancel">${t('cancel')}</button><button class="btn" id="saveCase">${t('save')}</button></div>`}
+
+function vPatient(){
+ const c=cur();if(!c)return`<p class="card">${t('noCase')}</p>`;
+ const o=calc(c),a=alerts(c),hs=hrsBefore(c.solids,c.time),hc=hrsBefore(c.clears,c.time);
+ const cond=['osa','dm','asthma','cardiac','anticoag','glp1'].filter(k=>c.conds&&c.conds[k]).map(t).join(', ')||'—';
+ return`<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:8px;margin-top:4px"><h1 style="margin:0;font-size:28px">${esc(c.init)}</h1>${tag([o.peds?'i':'',o.peds?t('peds').toUpperCase():t('adult').toUpperCase()])}</div>
+ <p class="src" style="margin:2px 0 12px">${esc(c.proc)} · ${esc(c.time)} · ${esc(c.room)}</p>
+ <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:10px">${[[t('age'),c.age+' '+t('ageY')],[t('weight'),c.wt+' kg'],[t('height'),c.ht+' cm'],[t('bmi'),fmt(o.bmi)]].map(([l,v])=>`<div class="card" style="padding:10px;margin:0"><div class="src" style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(l.split(' (')[0])}</div><div style="font-weight:700;font-size:16px">${esc(v)}</div></div>`).join('')}</div>
+ <div class="card" style="background:var(--warnBg)"><p class="lbl" style="color:var(--warn)">${t('alerts')}</p>${a.length?a.map(tag).join(''):`<span class="src">${t('none')}</span>`}</div>
+ <div class="card">${[[t('asa'),c.asa+(c.e?'E':'')],[t('mall'),c.mall],[t('conds'),esc(cond)],[t('meds'),esc(c.meds)||'—'],[t('consent'),c.consent?'✓':'✗']].map(([l,v])=>`<div class="row"><span class="src" style="font-size:14px">${l}</span><span style="font-weight:600;text-align:right">${v}</span></div>`).join('')}</div>
+ <div class="card"><p class="lbl">${t('npo')}</p>
+ <div class="row"><span>${t('solids')} · ${esc(c.solids||'—')}</span><b style="color:${hs!=null&&hs<S.set.npoS?'var(--bad)':'var(--accInk)'}">${hs==null?'—':fmt(hs)+' h'}</b></div>
+ <div class="row"><span>${t('clears')} · ${esc(c.clears||'—')}</span><b style="color:${hc!=null&&hc<S.set.npoC?'var(--bad)':'var(--accInk)'}">${hc==null?'—':fmt(hc)+' h'}</b></div></div>
+ <div class="grid2" style="margin-bottom:10px"><a class="btn" href="#calc" style="display:flex;align-items:center;justify-content:center;text-decoration:none">${t('open')}</a><button class="btn ghost" id="edit">✎ ${S.lang==='es'?'Editar':'Edit'}</button></div>
+ <button class="btn ghost" id="del" style="width:100%;border-color:var(--bad);color:var(--bad)">${delArm?t('confirmDel'):t('del')}</button>`}
+
+function res(label,val,unit,src){return`<div class="card" style="margin:0"><div class="src" style="font-weight:600">${label}</div><div class="big">${val} <span class="unit">${unit}</span></div><div class="src">${src}</div></div>`}
+function vCalc(){
+ const c=cur();if(!c)return`<p class="card">${t('noCase')}</p>`;
+ const o=calc(c),wt=num(c.wt);
+ const sbKeys=['s','t','o','p','b','a','n','g'],sbN=sbKeys.filter(k=>c.sb&&c.sb[k]).length;
+ return`<h1 style="margin:4px 0 10px;font-size:30px">${t('calc')}</h1>
+ <div class="card" style="background:var(--navy);color:#fff;display:flex;justify-content:space-between;gap:8px;align-items:center"><b>${esc(c.init)} · ${esc(c.age)} ${t('ageY')} · ${esc(c.wt)} kg${c.ht?' · '+esc(c.ht)+' cm':''}</b><span class="tag" style="background:#10433F;color:#9FE0DE">${o.peds?t('peds'):t('adult')}</span></div>
+ <div class="grid2" style="margin-bottom:10px">
+ ${res(t('fluids'),fmt(o.fluids),'mL/h','4-2-1')}
+ ${res(t('bmi'),fmt(o.bmi),'kg/m²','kg ÷ m²')}
+ ${o.peds?res(t('ett')+' ('+t('cuffed')+')',o.ettC?fmt(o.ettC):'—','mm',o.ettC?t('ageW')+' ÷ 4 + 3.5 · '+t('uncuffed')+' '+fmt(o.ettU):t('only212')):res(t('ibw'),fmt(o.ibw),'kg','Devine')}
+ ${o.peds?res(t('depth'),o.depth?fmt(o.depth):'—','cm',o.depth?t('ageW')+' ÷ 2 + 12':t('only212')):res(t('abw'),fmt(o.abw),'kg','IBW + 0.4 × (TBW − IBW)')}
+ ${res(t('ebv'),fmt(o.ebv),'mL',(o.ebvF??'—')+' mL/kg')}
+ ${res(t('mabl'),fmt(o.mabl),'mL','EBV × (Hi − Hf) ÷ Hi')}
+ </div>
+ <div class="card"><div class="grid2"><label class="f">${t('hcti')}<input type="number" inputmode="decimal" data-k="hcti" value="${esc(c.hcti)}"></label><label class="f">${t('hctf')}<input type="number" inputmode="decimal" data-k="hctf" value="${esc(c.hctf)}"></label></div></div>
+ <div class="card"><p class="lbl">${t('la')}</p>${S.set.la.map(l=>`<div class="row"><span>${esc(l.n)} <span class="src">${esc(l.v)} mg/kg</span></span><b>${wt?fmt(wt*l.v)+' mg':'—'}</b></div>`).join('')}</div>
+ ${o.peds?'':`<div class="card"><div style="display:flex;justify-content:space-between"><p class="lbl">${t('stopbang')}</p><b>${sbN}/8 · ${t('sbRisk')[sbN<=2?0:sbN<=4?1:2]}</b></div>${sbKeys.map((k,i)=>`<label class="chk"><input type="checkbox" data-sb="${k}" ${c.sb&&c.sb[k]?'checked':''}>${t('sb')[i]}</label>`).join('')}</div>`}
+ <p class="src">${t('verify')}</p>`}
+
+function vTime(){
+ const c=cur();if(!c)return`<p class="card">${t('noCase')}</p>`;
+ const ev=c.ev||(c.ev={}),u=units(c),st=ev.start?(ev.end?'stopped':'running'):'notStarted';
+ const cf=num(S.set.cf);
+ return`<div class="card" style="background:var(--navy);color:#fff;margin-top:4px">
+ <div style="display:flex;justify-content:space-between;gap:8px"><span style="color:#B8C2D1;font-size:13px;font-weight:600">${esc(c.init)} · ${esc(c.proc)}</span><span class="tag" style="background:#10433F;color:#9FE0DE">${st==='running'?'● ':''}${t(st)}</span></div>
+ <div style="color:#B8C2D1;font-size:14px;margin-top:6px">${t('time')}</div>
+ <div id="clk" style="font-size:52px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1">${hm(u.m*60000)}</div>
+ <div style="margin-top:12px">${!ev.start?`<button class="btn" data-ev="start" style="width:100%">${t('startBtn')}</button>`:!ev.end?`<button class="btn" data-ev="end" style="width:100%;background:#E8833A;color:#0F1B2D">${t('endBtn')}</button>`:''}</div></div>
+ <div class="card"><p class="lbl">${S.lang==='es'?'LÍNEA DE TIEMPO':'TIMELINE'}</p>${['start','ind','inc','emer','end'].map(k=>`<div class="row"><span>${t(k)}</span><span style="display:flex;gap:8px;align-items:center"><b>${clock(ev[k])}</b>${ev[k]?`<button class="btn sm ghost" data-clr="${k}" aria-label="${t('clear')}">✕</button>`:`<button class="btn sm" data-ev="${k}">${t('mark')}</button>`}</span></div>`).join('')}</div>
+ <div class="card"><p class="lbl">${t('units').toUpperCase()}</p>
+ <label class="f">${t('base')}<input type="number" inputmode="decimal" data-k="base" value="${esc(c.base)}" placeholder="ASA RVG"></label>
+ <div class="row"><span>${t('timeU')} · ${fmt(u.m)} ${t('min')} ÷ 15</span><b id="tu">${fmt(u.tu)}</b></div>
+ <div class="row"><span>${t('ps')} P${esc(c.asa)}</span><b>${fmt(u.ps)}</b></div>
+ ${c.e?`<div class="row"><span>${t('qc')}</span><b>${fmt(u.qc)}</b></div>`:''}
+ <div class="row"><b>${t('total')}</b><b id="tot" style="color:var(--accInk);font-size:18px">${fmt(u.tot)}</b></div>
+ <div class="src">${t('charge')}: <b id="chg">${cf?'$'+fmt(u.tot*cf):'— ('+t('setCf')+')'}</b></div></div>
+ <button class="btn ghost" id="csv" style="width:100%">${t('copyCsv')}</button>
+ <textarea id="csvBox" readonly style="display:none;margin-top:10px;height:120px;font-size:12px"></textarea>`}
+
+function vSettings(){
+ const s=S.set,e=s.ebv;
+ return`<h1 style="font-size:26px;margin:4px 0 12px">${t('settings')}</h1>
+ <div class="card"><label class="f">${t('cf')}<input type="number" inputmode="decimal" data-s="cf" value="${esc(s.cf)}"></label></div>
+ <div class="card"><p class="lbl">${t('ebvF')}</p><div class="grid2">${[['neo','neo'],['inf','inf'],['child','child'],['m','man'],['f','woman']].map(([k,l])=>`<label class="f">${t(l)}<input type="number" inputmode="decimal" data-e="${k}" value="${esc(e[k])}"></label>`).join('')}</div></div>
+ <div class="card"><p class="lbl">${t('laT')}</p>${s.la.map((l,i)=>`<div class="grid2"><label class="f"><span class="src">#${i+1}</span><input data-ln="${i}" value="${esc(l.n)}"></label><label class="f"><span class="src">mg/kg</span><input type="number" inputmode="decimal" data-lv="${i}" value="${esc(l.v)}"></label></div>`).join('')}</div>
+ <div class="card"><p class="lbl">${t('npoT')}</p><div class="grid2"><label class="f">${t('solids')}<input type="number" data-s="npoS" value="${esc(s.npoS)}"></label><label class="f">${t('clears')}<input type="number" data-s="npoC" value="${esc(s.npoC)}"></label></div></div>
+ <p class="src">${t('verify')}</p>
+ <div class="grid2"><button class="btn ghost" id="reset">${t('reset')}</button><button class="btn" id="closeSet">${t('close')}</button></div>`}
+
+let route='today',inSet=false;
+function render(){
+ clearInterval(tick);tick=null;
+ document.documentElement.lang=S.lang;
+ document.getElementById('langBtn').textContent=S.lang==='es'?'EN':'ES';
+ for(const a of document.querySelectorAll('#tabs a')){a.classList.toggle('on',a.dataset.t===route&&!inSet&&!editing);a.querySelector('span').textContent=t(a.dataset.t)}
+ view.innerHTML=inSet?vSettings():editing?vEdit():route==='patient'?vPatient():route==='calc'?vCalc():route==='time'?vTime():vToday();
+ const c=cur();
+ if(!inSet&&!editing&&route==='time'&&c&&c.ev&&c.ev.start&&!c.ev.end)tick=setInterval(()=>{const u=units(c),cf=num(S.set.cf),q=id=>document.getElementById(id);if(!q('clk'))return;q('clk').textContent=hm(u.m*60000);q('tu').textContent=fmt(u.tu);q('tot').textContent=fmt(u.tot);q('chg').textContent=cf?'$'+fmt(u.tot*cf):'— ('+t('setCf')+')'},1000);
+}
+function go(){const h=location.hash.slice(1);route=['today','patient','calc','time'].includes(h)?h:'today';inSet=false;editing=null;delArm=false;render();scrollTo(0,0)}
+addEventListener('hashchange',go);
+
+const touch=()=>{S.isSample=false};
+view.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const c=cur();
+ if(b.dataset.f!==undefined){S.filter=b.dataset.f;save();render();return}
+ if(b.dataset.open){S.sel=b.dataset.open;save();location.hash='patient';return}
+ if(b.id==='add'){editing={id:'c'+Date.now(),_new:true,time:'',fac:'',room:'',proc:'',surgeon:'',init:'',age:'',wt:'',ht:'',sex:'m',asa:1,e:false,mall:'I',allergies:'',meds:'',conds:{},solids:'',clears:'',consent:false,hcti:'',hctf:'',base:'',ev:{},sb:{}};render();scrollTo(0,0);return}
+ if(b.id==='edit'){editing=JSON.parse(JSON.stringify(c));render();scrollTo(0,0);return}
+ if(b.id==='cancel'){editing=null;render();return}
+ if(b.id==='saveCase'){
+  const x=editing,g=k=>document.getElementById('f_'+k);
+  for(const k of['time','room','fac','proc','surgeon','init','age','wt','ht','allergies','meds','solids','clears'])x[k]=g(k).value.trim();
+  x.sex=g('sex').value;x.asa=+g('asa').value;x.mall=g('mall').value;x.e=g('e').checked;x.consent=g('consent').checked;
+  x.conds={};for(const i of view.querySelectorAll('[data-cond]'))if(i.checked)x.conds[i.dataset.cond]=true;
+  const isNew=x._new;delete x._new;
+  if(isNew)S.cases.push(x);else S.cases[S.cases.findIndex(y=>y.id===x.id)]=x;
+  S.sel=x.id;touch();save();editing=null;
+  if(location.hash==='#patient')render();else location.hash='patient';return}
+ if(b.id==='del'){if(!delArm){delArm=true;render();return}S.cases=S.cases.filter(y=>y.id!==S.sel);S.sel=S.cases[0]?.id||null;touch();save();location.hash='today';return}
+ if(b.dataset.ev){c.ev[b.dataset.ev]=Date.now();if(b.dataset.ev!=='start'&&!c.ev.start)c.ev.start=c.ev[b.dataset.ev];touch();save();render();return}
+ if(b.dataset.clr){delete c.ev[b.dataset.clr];touch();save();render();return}
+ if(b.id==='csv'){
+  const rows=[['time','facility','room','patient','procedure','surgeon','asa','start','end','minutes','base','time_units','ps_units','emergency_units','total_units','est_charge']];
+  const cf=num(S.set.cf);
+  for(const y of S.cases){const u=units(y);rows.push([y.time,y.fac,y.room,y.init,y.proc,y.surgeon,y.asa+(y.e?'E':''),clock(y.ev?.start),clock(y.ev?.end),r1(u.m),u.b,u.tu,u.ps,u.qc,u.tot,cf?r1(u.tot*cf):''])}
+  const csv=rows.map(r=>r.map(v=>{v=String(v??'');return/[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(',')).join('\n');
+  const box=document.getElementById('csvBox');box.value=csv;
+  navigator.clipboard.writeText(csv).then(()=>{b.textContent=t('copied')}).catch(()=>{box.style.display='block';box.select();b.textContent=t('copyFail')});return}
+ if(b.id==='closeSet'){inSet=false;render();return}
+ if(b.id==='reset'){const l=S.lang;S=sample();S.lang=l;save();inSet=false;location.hash='today';render();return}
+});
+view.addEventListener('change',e=>{
+ const i=e.target,c=cur();
+ if(i.dataset.k&&c){c[i.dataset.k]=i.value;touch();save();render();return}
+ if(i.dataset.sb&&c){c.sb=c.sb||{};c.sb[i.dataset.sb]=i.checked;touch();save();render();return}
+ if(i.dataset.s){S.set[i.dataset.s]=i.dataset.s==='cf'?i.value:(num(i.value)??S.set[i.dataset.s]);save();return}
+ if(i.dataset.e){const n=num(i.value);if(n)S.set.ebv[i.dataset.e]=n;save();return}
+ if(i.dataset.ln!==undefined){S.set.la[+i.dataset.ln].n=i.value;save();return}
+ if(i.dataset.lv!==undefined){const n=num(i.value);if(n!=null)S.set.la[+i.dataset.lv].v=n;save();return}
+});
+document.getElementById('langBtn').addEventListener('click',()=>{S.lang=S.lang==='es'?'en':'es';save();render()});
+document.getElementById('setBtn').addEventListener('click',()=>{inSet=!inSet;editing=null;render();scrollTo(0,0)});
+go();
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>
