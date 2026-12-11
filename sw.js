@@ -1,5 +1,5 @@
 // ANESTHESIA 360 service worker: works offline after the first visit.
-const CACHE = 'a360-v1';
+const CACHE = 'a360-v2';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

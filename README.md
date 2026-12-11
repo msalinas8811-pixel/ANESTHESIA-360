@@ -13,6 +13,19 @@ App web instalable (PWA) para anestesiólogos y CRNAs: agenda de casos, ficha pr
 2. Ve a Settings → Pages → Source: "Deploy from a branch", rama `main`, carpeta `/ (root)`.
 3. Abre `https://TU-USUARIO.github.io/anesthesia360/` en el teléfono y elige "Instalar app" / "Agregar a pantalla de inicio".
 
+## Instalar en el teléfono
+La app trae un botón **Instalar** arriba con estos pasos en inglés y español.
+
+**iPhone (Safari)**
+1. Abre el enlace de la app en Safari.
+2. Toca el botón Compartir (cuadro con flecha hacia arriba).
+3. Toca "Agregar a inicio" y luego "Agregar".
+
+**Android (Chrome)**
+1. Abre el enlace de la app en Chrome.
+2. Toca "Instalar app" si aparece, o el botón "Instalar ahora" dentro de la app.
+3. Si no aparece: menú ⋮ → "Instalar app" o "Agregar a la pantalla principal" → "Instalar".
+
 ## Probar en tu computadora
 El service worker solo funciona con `https://` o `localhost`:
 ```
@@ -21,7 +34,7 @@ python3 -m http.server 8080
 y abre http://localhost:8080
 
 ## Publicar una nueva versión
-Cuando cambies archivos, sube el número de `CACHE` en `sw.js` (`a360-v1` → `a360-v2`) para que los teléfonos reciban la actualización.
+Cuando cambies archivos, sube el número de `CACHE` en `sw.js` (ahora `a360-v2` → `a360-v3`) para que los teléfonos reciban la actualización.
 
 ## Para la Play Store
 Empaqueta la URL de GitHub Pages como TWA con PWABuilder (pwabuilder.com) o Bubblewrap. Necesitarás el archivo `.well-known/assetlinks.json` que esas herramientas generan.
