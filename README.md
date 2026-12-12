@@ -6,7 +6,8 @@ App web instalable (PWA) para anestesiólogos y CRNAs: agenda de casos, ficha pr
 - `index.html`: toda la app (HTML, CSS y JS en un archivo)
 - `manifest.webmanifest`: nombre, colores e íconos para instalarla
 - `sw.js`: service worker, para que funcione sin internet
-- `icons/`: íconos 192, 512, maskable y Apple
+- `icons/`: íconos 192, 512, maskable (Android) y Apple (iPhone)
+- `brand/`: logo en SVG (vector) y PNG de 1024 px para la tienda y redes
 
 ## Publicar en GitHub Pages
 1. Crea un repositorio nuevo (por ejemplo `anesthesia360`) y sube todos estos archivos a la raíz.
@@ -34,7 +35,7 @@ python3 -m http.server 8080
 y abre http://localhost:8080
 
 ## Publicar una nueva versión
-Cuando cambies archivos, sube el número de `CACHE` en `sw.js` (ahora `a360-v2` → `a360-v3`) para que los teléfonos reciban la actualización.
+Cuando cambies archivos, sube el número de `CACHE` en `sw.js` (ahora `a360-v3` → `a360-v4`) para que los teléfonos reciban la actualización.
 
 ## Para la Play Store
 Empaqueta la URL de GitHub Pages como TWA con PWABuilder (pwabuilder.com) o Bubblewrap. Necesitarás el archivo `.well-known/assetlinks.json` que esas herramientas generan.
